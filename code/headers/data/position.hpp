@@ -1,13 +1,9 @@
 #ifndef LIA_POSITION
 #define LIA_POSITION
 
+#include "data/liaV.hpp"
+
 namespace LIA {
-    struct LIAV3 {
-        float x, y, z;
-    };
-    struct LIAV2 {
-        float x, y;
-    };
     struct Speed : LIAV3 {
     };
     struct Position : LIAV3 {
@@ -17,9 +13,6 @@ namespace LIA {
     struct Rotation : LIAV3 {
     };
     struct Scale : LIAV3 {
-    };
-    struct Int2D {
-        int x, y;
     };
     void copy(LIAV3& target, const LIAV3& source);
     void sum(LIAV3& target, const LIAV3& source);
