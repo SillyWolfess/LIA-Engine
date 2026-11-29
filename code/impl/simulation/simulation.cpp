@@ -77,7 +77,7 @@ bool LIA::Simulation::load(ShaderManager* shaderManager) {
                     return false;
                 }            
             } else {
-                LIA_trace("Unknown object type '{}'. Supported [grid, object, light]", type);
+                LIA_trace_f("Unknown object type '{}'. Supported [grid, object, light]", type);
                 return false;
             }
         }

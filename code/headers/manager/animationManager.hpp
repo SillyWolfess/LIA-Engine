@@ -32,6 +32,7 @@ namespace LIA {
             bool _create(std::string);
             bool find(std::string);
             AnimationType resolveType(std::string);
+            std::string typeToString(LIA::AnimationType);
 		public:
             void reset();
             /***

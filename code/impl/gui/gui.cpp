@@ -174,7 +174,7 @@ bool LIA::Gui::loadWindow(Window& window, std::string path, bool initShow) {
                 std::string eventArg0 = xmlLoader.getString(node, "arg0", "");
                 std::string texture = xmlLoader.getString(node, "texture", "");
                 if (id.compare("") == 0) {
-                    LIA_fatal("Button id is empty for {}", std::make_format_args(buttonName));
+                    LIA_fatal_f("Button id is empty for {}", buttonName);
                     return false;
                 }
                 window.addButton(id, buttonName, eventAction, eventArg0, texture);

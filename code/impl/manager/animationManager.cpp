@@ -47,7 +47,7 @@ bool LIA::AnimationManager::create(std::string animationName) {
             }
             if (xmlData.values.find(animationName) == xmlData.values.end()) {
                 LIA_error_f("Cannot find animation definition for '{}'", animationName);
-                return -1;
+                return false;
             }
             animDefPath = xmlData.values.at(animationName);
         }
@@ -137,6 +137,14 @@ LIA::AnimationType LIA::AnimationManager::resolveType(std::string type) {
     return AnimationType::NONE;
 }
 
+std::string LIA::AnimationManager::typeToString(LIA::AnimationType type) {
+    switch (type) {
+        case AnimationType::NONE: return "none";
+        case AnimationType::FRAMES: return "frames";
+        default: return "unknown";
+    }
+}
+
 void LIA::AnimationManager::pass(Scene* scene, Object* object, AnimationInfo& animInfo, Position& position, Rotation& rotation, Scale& scale) {
     if (!animInfo.playing) {
         LIA_warn_f("Trying to pass not playing animation {}", animInfo.name);
@@ -154,7 +162,7 @@ void LIA::AnimationManager::pass(Scene* scene, Object* object, AnimationInfo& an
     if (def->type == AnimationType::FRAMES) {
         _frameAnimationManager.pass(scene, object, animInfo.frame, def->path, position, rotation, scale);
     } else {
-        LIA_error_f("Unsupported animation type {} for {}", def->type, def->name);
+        LIA_error_f("Unsupported animation type {} for {}", typeToString(def->type), def->name);
     }
 }
 
@@ -183,6 +191,6 @@ void LIA::AnimationManager::nextFrame(AnimationInfo& animInfo) {
         }
     }
     else {
-        LIA_error_f("Unsupported animation type {} for {}", def->type, def->name);
+        LIA_error_f("Unsupported animation type {} for {}", typeToString(def->type), def->name);
     }
 }
