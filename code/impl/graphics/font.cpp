@@ -64,14 +64,14 @@ void LIA::Font::drawText(glm::mat4 VP, Position position, Color color, int size,
 			continue;
 		}
 		Position newPosition;
-		copy(newPosition, position);
+		VECTORS::copy(newPosition, position);
 		newPosition.x = newPosition.x + moveX;
 		Rotation rotation;
 		rotation.x = rotationX * PiOver180;
 		rotation.y = rotationY * PiOver180;
 		rotation.z = 0.0;
 		Scale scale;
-		setAll(scale, size);
+		VECTORS::setAll(scale, size);
 		drawFont(VP, fontId, newPosition, rotation, scale);
 		count++;
 		moveX  = moveX + (font_[fontId].xSize_ * size) + (settings_.spacing * size);

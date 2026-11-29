@@ -60,8 +60,8 @@ namespace LIA {
            Position& getLookAt() { return _lookAt; };
            void enableControls() { _cameraControls.enable(); }
            void disableControls() { _cameraControls.disable(); }
-           void setPosition(Position& position) { copy(_position, position); };
-           void setWorldDirection(Position& wDirection) { copy(_worldDirection, wDirection); };
+           void setPosition(Position& position) { VECTORS::copy(_position, position); };
+           void setWorldDirection(Position& wDirection) { VECTORS::copy(_worldDirection, wDirection); };
            void onPositionChanged(EventManager*);
            ~Camera();
     };

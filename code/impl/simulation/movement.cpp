@@ -65,14 +65,14 @@ void LIA::Movement::update(int id, Object* object, ObjectManager& objManager) {
 
     const Speed speed = movementData._speed;
     Position newPosition;
-    copy(newPosition, object->_position);
+    VECTORS::copy(newPosition, object->_position);
     newPosition.x += (speed.x * movementData._direction.x);
     newPosition.y += speed.y;
     newPosition.z += speed.z;
   
     collisionData._grounded = isGrouned(id, object, objManager, newPosition);
     Position movementCollider;
-    copy(movementCollider, newPosition);
+    VECTORS::copy(movementCollider, newPosition);
     movementCollider.y = object->_position.y - 0.1f;
     movementCollider.z = object->_position.z - 0.1f;
     const bool collision = isColliding(id, object, objManager, movementCollider);

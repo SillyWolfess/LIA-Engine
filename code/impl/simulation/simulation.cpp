@@ -133,8 +133,8 @@ void LIA::Simulation::passObjects(Scene* scene) {
                 _lightIds[indx] = scene->addLightSource();
             }
             Light& light = scene->getLight(_lightIds[indx]);
-            copy(light._position, _light._position);
-            copy(light._direction, _light._direction);
+            VECTORS::copy(light._position, _light._position);
+            VECTORS::copy(light._direction, _light._direction);
             copyColor(light._color, _light._color);
             light._type = _light._type;
             light._linear = _light._linear;
@@ -142,7 +142,7 @@ void LIA::Simulation::passObjects(Scene* scene) {
             light._cutoff = _light._cutoff;
             light._intensity = _light._intensity;
             Scale scale = emptyScale();
-            setAll(scale, 1.0f);
+            VECTORS::setAll(scale, 1.0f);
             if (light._type == LightType::POINT || light._type == LightType::FLASHLIGHT) {
                 scene->addCube(light._position, scale, light._color);
             }
@@ -177,8 +177,8 @@ bool LIA::Simulation::loadLight(std::string path) {
             LIA_warn("Light type not recognized. Setting directional type");
             _light._type = LightType::DIRECTIONAL;
         }
-        copy(_light._position, position);
-        copy(_light._direction, direction);
+        VECTORS::copy(_light._position, position);
+        VECTORS::copy(_light._direction, direction);
         copyColor(_light._color, color);
         _light._linear = xmlLoader.getFloat(xmlLight, "linear", 0.0);
         _light._quadratic = xmlLoader.getFloat(xmlLight, "quadratic", 0.0);

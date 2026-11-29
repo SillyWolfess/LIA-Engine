@@ -12,17 +12,19 @@ namespace LIA {
         int x, y;
     };
 
-    void setZero(LIAV3& target);
-    void setZero(LIAV2& target);
+    namespace VECTORS {
+        void setZero(LIAV3& target);
+        void setZero(LIAV2& target);
 
-    void setOne(LIAV3& target);
-    void setOne(LIAV2& target);
+        void setOne(LIAV3& target);
+        void setOne(LIAV2& target);
 
-    void setAll(LIAV3& target, float);
-    void setAll(LIAV2&, float);
+        void setAll(LIAV3& target, float);
+        void setAll(LIAV2&, float);
 
-    void copy(LIAV3& target, const LIAV3& source);
-    void sum(LIAV3& target, const LIAV3& source);
-    void sum(LIAV3& target, LIAV3& a, const LIAV3& b);
+        void copy(LIAV3& target, const LIAV3& source);
+        void sum(LIAV3& target, const LIAV3& source);
+        void sum(LIAV3& target, LIAV3& a, const LIAV3& b);
+    }
 }
 #endif

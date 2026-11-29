@@ -47,37 +47,37 @@ void LIA::copyPadding(Padding& target, Padding& source) {
     target.top = source.top;
     target.bottom = source.bottom;
 }
-void LIA::copy(LIAV3& target, const LIAV3& source) {
+void LIA::VECTORS::copy(LIAV3& target, const LIAV3& source) {
     target.x = source.x;
     target.y = source.y;
     target.z = source.z;
 }
-void LIA::sum(LIAV3& target, const LIAV3& source) {
+void LIA::VECTORS::sum(LIAV3& target, const LIAV3& source) {
     sum(target, target, source);
 }
-void LIA::sum(LIAV3& target, LIAV3& a, const LIAV3& b) {
+void LIA::VECTORS::sum(LIAV3& target, LIAV3& a, const LIAV3& b) {
     target.x = a.x + b.x;
     target.y = a.y + b.y;
     target.z = a.z + b.z;
 }
-void LIA::setOne(LIAV3& target) {
+void LIA::VECTORS::setOne(LIAV3& target) {
     setAll(target, 1.0f);
 }
-void LIA::setOne(LIAV2& target) {
+void LIA::VECTORS::setOne(LIAV2& target) {
     setAll(target, 1.0f);
 }
-void LIA::setZero(LIAV3& target) {
+void LIA::VECTORS::setZero(LIAV3& target) {
     setAll(target, 0.0f);
 }
-void LIA::setZero(LIAV2& target) {
+void LIA::VECTORS::setZero(LIAV2& target) {
     setAll(target, 0.0f);
 }
-void LIA::setAll(LIAV3& target, float value) {
+void LIA::VECTORS::setAll(LIAV3& target, float value) {
     target.x = value;
     target.y = value;
     target.z = value;
 }
-void LIA::setAll(LIAV2& target, float value) {
+void LIA::VECTORS::setAll(LIAV2& target, float value) {
     target.x = value;
     target.y = value;
 }
@@ -89,12 +89,12 @@ void LIA::copyColor(Color& target, Color& source) {
 }
 LIA::Position LIA::emptyPosition() {
     Position empty;
-    setZero(empty);
+    VECTORS::setZero(empty);
     return empty;
 }
 LIA::Rotation LIA::emptyRotation() {
     Rotation empty;
-    setZero(empty);
+    VECTORS::setZero(empty);
     return empty;
 }
 LIA::Rotation LIA::convertRotation(Rotation& rotation) {
@@ -107,12 +107,12 @@ LIA::Rotation LIA::convertRotation(Rotation& rotation) {
 }
 LIA::Scale LIA::emptyScale() {
     Scale scale;
-    setOne(scale);
+    VECTORS::setOne(scale);
     return scale;
 }
 LIA::Speed LIA::emptySpeed() {
     Speed empty;
-    setZero(empty);
+    VECTORS::setZero(empty);
     return empty;
 }
 LIA::Padding LIA::emptyPadding() {

@@ -35,7 +35,7 @@ void LIA::Window::setPosition(float x, float y, float z) {
 }
 
 void LIA::Window::setPosition(Position& position) {
-    copy(_position, position);
+    VECTORS::copy(_position, position);
 }
 
 void LIA::Window::setPadding(Padding& padding) {
@@ -58,15 +58,15 @@ void LIA::Window::setAllwaysOnTop(bool value) {
 }
 
 void LIA::Window::setScale(Scale& scale) {
-    copy(_scale, scale);
+    VECTORS::copy(_scale, scale);
 }
 
 void LIA::Window::setButtonScale(Scale& scale) {
-    copy(_buttonScale, scale);
+    VECTORS::copy(_buttonScale, scale);
 }
 
 void LIA::Window::setCheckboxScale(Scale& scale) {
-    copy(_style.checkBoxScale, scale);
+    VECTORS::copy(_style.checkBoxScale, scale);
 }
 
 void LIA::Window::setCheckboxCheckedColor(Color& color) {
@@ -1038,7 +1038,7 @@ LIA::Position LIA::Window::computeFontPosition(GuiObject& guiObject, std::string
 LIA::Position LIA::Window::computeFontPosition(GuiObject& guiObject, std::string value, bool align) {
     Position position;
     Scale& scale = guiObject._scale;
-    copy(position, guiObject._position);
+    VECTORS::copy(position, guiObject._position);
 
     float emptySpace = scale.y - guiObject._fontSize;
     position.y = position.y + scale.y;

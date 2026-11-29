@@ -576,7 +576,7 @@ void LIA::Gui::update() {
         }
         if (tooltipWindowIndex != -1 && _windows[tooltipWindowIndex].isVisible()) {
             Position p;
-            copy(p, mousePos);
+            VECTORS::copy(p, mousePos);
             p.x = p.x + 10;
             _windows[tooltipWindowIndex].setPosition(p);
             _windows[tooltipWindowIndex].resize(appWindow);
