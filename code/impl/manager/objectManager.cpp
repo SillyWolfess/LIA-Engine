@@ -250,6 +250,7 @@ void LIA::ObjectManager::passObjectAt(Object& object, Position& position, Rotati
                 if (i + 1 < offsets.size()) {
                     oSize = offsets[i + 1] - offsets[i];
                 }
+//                LIA_trace_f("Pass object with scale {} x {} x {}", scale.x, scale.y, scale.z);
                 _scene->add(
                     object._name,
                     position, rotation, scale,
@@ -400,6 +401,7 @@ bool LIA::ObjectManager::loadObject(std::string path, std::string customName, bo
         LIA_trace("Setting scale");
         Scale scale = xmlLoader.getScaleDefault1(xmlObject);
         setScale(object, scale);
+        LIA_trace_f("scale {} x {} x {}", scale.x, scale.y, scale.z);
         LIA_trace("Setting rotation");
         Rotation rotation = xmlLoader.getRotationDefault0(xmlObject);
         rotation = convertRotation(rotation);

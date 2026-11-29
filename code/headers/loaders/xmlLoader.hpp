@@ -40,6 +40,7 @@ namespace LIA {
             std::string getValue(XmlData&, std::string, std::string);
 
             std::string getValue(XmlNode&);
+            bool hasAttribute(XmlNode&, std::string);
             int getInt(XmlNode&);
 
             bool getBoolean(XmlData&, std::string);

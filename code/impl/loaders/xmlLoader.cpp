@@ -167,8 +167,12 @@ std::string LIA::XmlLoader::getAttribute(XmlNode& node, std::string attribute) {
     return node.attributes.at(attribute);
 }
 
+bool LIA::XmlLoader::hasAttribute(XmlNode& node, std::string attribute) {
+    return node.attributes.find(attribute) != node.attributes.end();
+}
+
 std::string LIA::XmlLoader::getAttribute(XmlNode& node, std::string attribute, std::string defaultValue) {
-    if (node.attributes.find(attribute) == node.attributes.end()) {
+    if (!hasAttribute(node, attribute)) {
         return defaultValue;
     }
     return node.attributes.at(attribute);
@@ -267,6 +271,13 @@ LIA::Scale LIA::XmlLoader::getScale2D(XmlData& data, std::string name) {
 
 LIA::Scale LIA::XmlLoader::getScale(XmlNode& node) {
     Scale scale;
+    if (hasAttribute(node, "a")) {
+        float a = getFloat(node, "a");
+        scale.x = a;
+        scale.y = a;
+        scale.z = a;
+        return scale;
+    }
     scale.x = getFloat(node, "x");
     scale.y = getFloat(node, "y");
     scale.z = getFloat(node, "z", 1.0f);
