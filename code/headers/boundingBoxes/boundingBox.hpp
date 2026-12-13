@@ -22,9 +22,11 @@ namespace LIA {
 	};
 
 	namespace BB {
+		BoundingBox copy(BoundingBox origin);
 		void rotate(BoundingBox&, BoundingBox, LIAV3);
 		void rotate(BoundingBox&, LIAV3);
 		BoundingBox rotateNew(BoundingBox, LIAV3);
+		void applyPosRotScale(BoundingBox&, LIAV3 position, LIAV3 rotation, LIAV3 scale);
 	};
 }
 #endif

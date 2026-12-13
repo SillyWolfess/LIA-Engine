@@ -45,6 +45,7 @@ namespace LIA {
             void logNameToModelMap();
             void logModels();
             void getBoundingBox(BoundingBox&, Model*);
+            BoundingBox getBoundingBox(Model*);
     };
 }
 #endif

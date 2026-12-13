@@ -32,30 +32,6 @@ void LIA::OverlayManager::passAt(BoundingBox box, Position& position, Rotation& 
 		LIA_error("Scene is null");
 		return;
 	}
-	// scale
-//	VECTORS::mul(box.a1, scale);
-//	VECTORS::mul(box.b1, scale);
-//	VECTORS::mul(box.c1, scale);
-//	VECTORS::mul(box.d1, scale);
-
-//	VECTORS::mul(box.a2, scale);
-//	VECTORS::mul(box.b2, scale);
-//	VECTORS::mul(box.c2, scale);
-//	VECTORS::mul(box.d2, scale);
-
-	//TODO rotate
-
-	// move
-	VECTORS::sum(box.a1, position);
-	VECTORS::sum(box.b1, position);
-	VECTORS::sum(box.c1, position);
-	VECTORS::sum(box.d1, position);
-
-	VECTORS::sum(box.a2, position);
-	VECTORS::sum(box.b2, position);
-	VECTORS::sum(box.c2, position);
-	VECTORS::sum(box.d2, position);
-
 	Color white = COLORS::white();
 	_scene->addCubeWire(position, rotation, scale, white);
 	
@@ -82,15 +58,6 @@ void LIA::OverlayManager::passAt(BoundingBox box, Position& position, Rotation& 
 	VECTORS::copy(posC2, box.c2);
 	VECTORS::copy(posD2, box.d2);
 
-	posA1.y = posA1.y - scale.y;
-	posB1.y = posB1.y - scale.y;
-	posC1.y = posC1.y - scale.y;
-	posD1.y = posD1.y - scale.y;
-
-	posA2.y = posA2.y - scale.y;
-	posB2.y = posB2.y - scale.y;
-	posC2.y = posC2.y - scale.y;
-	posD2.y = posD2.y - scale.y;
 
 	_scene->addCubeWire(posA1, smallScale, yellow);
 	_scene->addCubeWire(posB1, smallScale, yellow);	

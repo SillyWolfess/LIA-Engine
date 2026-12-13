@@ -34,6 +34,15 @@ void LIA::ModelManager::logModels() {
     }
 }
 
+LIA::BoundingBox LIA::ModelManager::getBoundingBox(Model* model) {
+    BoundingBox box;
+    if (model == nullptr) {
+        return box;
+    }
+    getBoundingBox(box, model);
+    return box;
+}
+
 void LIA::ModelManager::getBoundingBox(BoundingBox& box, Model* model) {
     box.a1.x = model->data.min_x;
     box.a1.y = model->data.min_y;
