@@ -5,6 +5,7 @@
 #include <map>
 #include "./../data/Model.hpp"
 #include "./../manager/shaderManager.hpp"
+#include "boundingBoxes/boundingBox.hpp"
 
 namespace LIA {
     class ModelManager {
@@ -43,6 +44,7 @@ namespace LIA {
             int size();
             void logNameToModelMap();
             void logModels();
+            void getBoundingBox(BoundingBox&, Model*);
     };
 }
 #endif

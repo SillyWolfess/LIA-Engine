@@ -6,6 +6,7 @@
 #include "manager/objectManager.hpp"
 #include "manager/shaderManager.hpp"
 #include "manager/eventManager.hpp"
+#include "manager/overlayManager.hpp"
 #include "appWindow.hpp"
 
 #include "simulation/physics.hpp"
@@ -19,6 +20,7 @@ namespace LIA {
             LIA_SIM_STATE _state = LIA_SIM_STATE::EMPTY;
             LIA_GAME_STATE _gameState = LIA_GAME_STATE::RUNNING;
             ObjectManager* _objManager;
+            OverlayManager* _overlayManager;
             EventManager* _eventManager;
             Physics _physics;
             Movement _movement;
@@ -37,6 +39,8 @@ namespace LIA {
             int getPlayerId() { return _playerId; };
 
             void passObjects(Scene*);
+            void passOverlay(Scene*);
+            void setOverlay(Scene*);
             
             void pause() {
                 if (_state != LIA_SIM_STATE::RUNNING) {

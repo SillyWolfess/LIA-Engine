@@ -26,6 +26,7 @@ LIA::Gui& LIA::Component::getGuiManager() { return _engine->getGuiManager(); }
 LIA::TextureManager& LIA::Component::getTextureManager() { return _engine->getTextureManager(); }
 LIA::KeybindingManager& LIA::Component::getKeybindingManager() { return _engine->getKeybindingManager(); }
 LIA::AnimationManager& LIA::Component::getAnimationManager() { return _engine->getAnimationManager(); }
+LIA::OverlayManager& LIA::Component::getOverlayManager() { return _engine->getOverlayManager(); }
 
 bool LIA::Component::_registerHandlers() {
     return registerHandlers();

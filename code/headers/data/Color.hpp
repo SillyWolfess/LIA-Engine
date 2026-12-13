@@ -13,5 +13,12 @@ namespace LIA {
     Color blackColor();
     inline Color greenColor() { return Color(0.0f, 1.0f, 0.0f); };
     inline Color blueColor() { return Color(0.0f, 0.0f, 1.0f); };
+    namespace COLORS {
+        Color white();
+        Color black();
+        Color green();
+        Color blue();
+        Color yellow();
+    }
 }
 #endif

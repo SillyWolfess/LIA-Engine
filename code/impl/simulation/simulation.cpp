@@ -9,6 +9,8 @@ bool LIA::Simulation::init() {
     LIA_info("Init simulation");
     _objManager = &(LIA::Engine::getInstance().getObjectManager());
     _eventManager = &(LIA::Engine::getInstance().getEventManager());
+    _overlayManager = &(LIA::Engine::getInstance().getOverlayManager());
+
     _state = LIA_SIM_STATE::EMPTY;
     _gameState = LIA_GAME_STATE::RUNNING;
     _playerId = -1;
@@ -113,6 +115,21 @@ bool LIA::Simulation::update(AppWindow* appWindow, float deltaTime) {
 
 LIA::Simulation::~Simulation() {
     LIA_trace("Destroying simulation");
+}
+
+void LIA::Simulation::passOverlay(Scene* overlay) {
+    if (_state != LIA_SIM_STATE::RUNNING) {
+        return;
+    }
+    LIA_TRY
+        _overlayManager->pass(overlay);
+    LIA_CATCH_EMPTY
+}
+
+void LIA::Simulation::setOverlay(Scene* overlay) {
+    LIA_TRY
+        _overlayManager->setScene(overlay);
+    LIA_CATCH_EMPTY
 }
 
 void LIA::Simulation::passObjects(Scene* scene) {

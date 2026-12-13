@@ -142,6 +142,16 @@ void LIA::Math::mult(LIA::LIAV2& vec, float a) {
     vec.y = vec.y * a;
 }
 
+float LIA::Math::absMax(float a, float b) {
+    if (a < 0) {
+        a = a * -1.0f;
+    }
+    if (b < 0) {
+        b = b * -1.0f;
+    }
+    return a > b ? a : b;
+} 
+
 void LIA::Math::normilize(LIA::LIAV3& vec) {
     float norm = normilizer(vec);
     if (norm == 0.0) {
@@ -160,4 +170,41 @@ void LIA::Math::normilize(LIA::LIAV2& vec) {
     }
     vec.x = vec.x / norm;
     vec.y = vec.y / norm;
+}
+
+// TODO: ported from old project, possibly write nicer
+void LIA::Math::rotate(LIA::LIAV3& origin, LIA::LIAV3 angle) {
+    float rx = angle.x;
+    float ry = angle.y;
+    float rz = angle.z;
+
+    glm::vec4 point = glm::vec4(origin.x, origin.y, origin.z, 1);
+
+    glm::mat4 Rx = glm::mat4
+    (
+        1, 0, 0, 0,
+        0, +cos(rx), -sin(rx), 0,
+        0, +sin(rx), +cos(rx), 0,
+        0, 0, 0, 1
+    );
+    glm::mat4 Ry = glm::mat4
+    (
+        +cos(ry), 0, -sin(ry), 0,
+        0, 1, 0, 0,
+        +sin(ry), 0, +cos(ry), 0,
+        0, 0, 0, 1
+    );
+    glm::mat4 Rz = glm::mat4
+    (
+        +cos(rz), -sin(rz), 0, 0,
+        +sin(rz), +cos(rz), 0, 0,
+        0, 0, 1, 0,
+        0, 0, 0, 1
+    );
+
+    glm::vec4 new_point = Rz * Rx * Ry * point;
+
+    origin.x = new_point.x;
+    origin.y = new_point.y;
+    origin.z = new_point.z;
 }

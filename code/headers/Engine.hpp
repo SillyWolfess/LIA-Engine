@@ -13,6 +13,7 @@
 #include "manager/materialManager.hpp"
 #include "manager/keybindingManager.hpp"
 #include "manager/animationManager.hpp"
+#include "manager/overlayManager.hpp"
 #include "component/BaseGame.hpp"
 
 #include "watcher/Watcher.hpp"
@@ -40,6 +41,7 @@ namespace LIA
             MaterialManager _materialManager;
             KeybindingManager _keybindingManager;
             AnimationManager _animationManager;
+            OverlayManager _overlayManager;
 
             Terrain _terrain;
             FpsCounter _fpsCounter;
@@ -81,6 +83,7 @@ namespace LIA
             MaterialManager& getMaterialManager() { return _materialManager; }
             KeybindingManager& getKeybindingManager() { return _keybindingManager; }
             AnimationManager& getAnimationManager() { return _animationManager; }
+            OverlayManager& getOverlayManager() { return _overlayManager; }
             
             Gui& getGuiManager() { return _gui; }
             AppWindow& getAppWindow() { return _window; }

@@ -60,6 +60,11 @@ void LIA::VECTORS::sum(LIAV3& target, LIAV3& a, const LIAV3& b) {
     target.y = a.y + b.y;
     target.z = a.z + b.z;
 }
+void LIA::VECTORS::mul(LIAV3& a, LIAV3& b) {
+    a.x = a.x * b.x;
+    a.y = a.y * b.y;
+    a.z = a.z * b.z;
+}
 void LIA::VECTORS::setOne(LIAV3& target) {
     setAll(target, 1.0f);
 }
@@ -138,6 +143,22 @@ LIA::Color LIA::blackColor() {
     color.b = 0;
     color.a = 1;
     return color;
+}
+
+LIA::Color LIA::COLORS::white() {
+    return Color(1.0f, 1.0f, 1.0f);
+}
+LIA::Color LIA::COLORS::black() {
+    return Color(0.0f, 0.0f, 0.0f);
+}
+LIA::Color LIA::COLORS::green() {
+    return Color(0.0f, 1.0f, 0.0f);
+}
+LIA::Color LIA::COLORS::blue() {
+    return Color(0.0f, 0.0f, 1.0f);
+}
+LIA::Color LIA::COLORS::yellow() {
+    return Color(1.0f, 1.0f, 0.0f);
 }
 
 #if LIA_DEBUG_ON

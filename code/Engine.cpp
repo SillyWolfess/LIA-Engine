@@ -273,14 +273,18 @@ bool LIA::Engine::update() {
 void LIA::Engine::draw() {
     Scene* scene = _window.getScene();
     Scene* guiScene = _window.getGui();
+    Scene* overlay = _window.getOverlay();
     Font* font = _window.getFont();
 
+    overlay->clear();
     scene->clear();
     guiScene->clear();
     font->clearText();
 
+    _simulation.setOverlay(overlay);
     _simulation.passObjects(scene);
     _gui.passObjects(guiScene, font);
+    _simulation.passOverlay(overlay);
     _counterUpdate.end();
 
     _counterDraw.start();

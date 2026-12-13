@@ -126,6 +126,7 @@ namespace LIA
             Scene _scene;
             Scene _gui;
             Scene _terrain;
+            Scene _overlay;
             Font _font;
             Camera _mainCamera;
             Camera _guiCamera;
@@ -144,6 +145,7 @@ namespace LIA
             Scene* getScene() { return &_scene; }
             Scene* getGui() { return &_gui; }
             Scene* getTerrain() { return &_terrain; }
+            Scene* getOverlay() { return &_overlay; }
             Font* getFont() { return &_font; }
             Camera& getCamera() { return _mainCamera; }
 

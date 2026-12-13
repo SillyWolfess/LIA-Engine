@@ -40,6 +40,9 @@ namespace LIA {
 
             static void mult(LIA::LIAV3& vec, float a);
             static void mult(LIA::LIAV2& vec, float a);
+
+            static float absMax(float a, float b);
+            static void rotate(LIA::LIAV3&, LIA::LIAV3);
     };
 }
 #endif // !LIA_MATH

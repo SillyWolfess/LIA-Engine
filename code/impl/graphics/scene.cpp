@@ -3,6 +3,7 @@
 
 #include "graphics/glwrapper.hpp"
 #include "Engine.hpp"
+#include "graphics/VertexArrayObject.hpp"
 
 bool LIA::Scene::init() {
     LIA_info("Scene init");
@@ -12,6 +13,7 @@ bool LIA::Scene::init() {
     background.a = 1;
     _isWireMode = false;
     _depthTest = true;
+    _enableLogs = false;
     _layerId = 0;
     _layerMap.clear();
     _storage.reserve(10);
@@ -71,6 +73,7 @@ bool LIA::Scene::draw(Camera &camera, ShaderManager* shaderManager, Font* font) 
     glm::mat4 View = camera.getView();
     glm::mat4 VP = Projection * View;
 
+    #define DRAW_FONT 1
     if (!_depthTest) {
         if (_enableLogs) {
             LIA_debug("Disabling depth test");
@@ -81,23 +84,23 @@ bool LIA::Scene::draw(Camera &camera, ShaderManager* shaderManager, Font* font) 
         if (_enableLogs) {
             LIA_debug_f("Drawing layer {}", layerId);
         }
-        for (auto &[shaderName, objects] : layer._shaderObjectMap) {
+        for (auto& [shaderName, objects] : layer._shaderObjectMap) {
             ShaderProgram& sp = shaderManager->getShader(shaderName);
             if (!prepareShader(sp, VP)) {
-                LIA_fatal_f("Failed to prepare shader '{}'", shaderName);         
+                LIA_fatal_f("Failed to prepare shader '{}'", shaderName);
                 if (!_depthTest) {
                     glEnable(GL_DEPTH_TEST);
                 }
                 return false;
             }
             if (!sendLightSource(sp)) {
-                LIA_fatal_f("Failed to send light to shader '{}'", shaderName);        
+                LIA_fatal_f("Failed to send light to shader '{}'", shaderName);
                 if (!_depthTest) {
                     glEnable(GL_DEPTH_TEST);
                 }
                 return false;
             }
-            for (SceneObject &object: objects) {
+            for (SceneObject& object : objects) {
                 if (!drawVAO(object, sp, VP)) {
                     LIA_fatal_f("Failed to draw {} with shader {}", object._identifier, shaderName);
                     if (!_depthTest) {
@@ -111,6 +114,8 @@ bool LIA::Scene::draw(Camera &camera, ShaderManager* shaderManager, Font* font) 
             LIA_debug("Object drawing done");
             LIA_debug("Getting font shader");
         }
+
+        #if DRAW_FONT 1
         ShaderProgram& fontShader = shaderManager->getShader("font");
         if (!fontShader.bind()) {
             LIA_error("Failed to bind shader");
@@ -143,16 +148,109 @@ bool LIA::Scene::draw(Camera &camera, ShaderManager* shaderManager, Font* font) 
             }
             return false;
         }
-        
+
         if (_enableLogs) {
             LIA_debug("Drawing text data");
         }
-        for (Data& data: layer._text) {
+        for (Data& data : layer._text) {
             font->drawText(VP, data.position, data.color, data.size, data.text);
         }
+
+        #endif  
         if (_enableLogs) {
             LIA_debug_f("Layer {} done", layerId);
         }
+    }
+    if (_lines.size() > 0) {
+        if (_enableLogs) {
+            LIA_debug("Drawing lines");
+        }
+        ShaderProgram& sp = shaderManager->getShader("linesShader");
+        if (!prepareShader(sp, VP)) {
+            LIA_fatal_f("Failed to prepare shader 'linesShader'");
+            if (!_depthTest) {
+                glEnable(GL_DEPTH_TEST);
+            }
+            return false;
+        }
+        std::vector<glm::vec3> linePoints;
+        /*
+        linePoints.reserve(_lines.size() * 3);
+        for (int l = 0; l < _lines.size(); l++) {
+            glm::vec3 v;
+            v.x = _lines[l].a.x;
+            v.y = _lines[l].a.y;
+            v.z = _lines[l].a.z;
+            linePoints.push_back(v);
+
+            glm::vec3 v2;
+            v2.x = _lines[l].b.x;
+            v2.y = _lines[l].b.y;
+            v2.z = _lines[l].b.z;
+            linePoints.push_back(v2);
+            
+            glm::vec3 v3;
+            v3.x = _lines[l].c.x;
+            v3.y = _lines[l].c.y;
+            v3.z = _lines[l].c.z;
+            linePoints.push_back(v3);
+        }
+        */
+        linePoints.push_back(glm::vec3(0, 0, 0));
+        linePoints.push_back(glm::vec3(10, 0, 0));
+        linePoints.push_back(glm::vec3(10, 0, 10));
+
+        linesVao.destroy();
+        if (!linesVao.generate()) {
+            return false;
+        }
+        if (!linesVao.bind()) {
+            linesVao.destroy();
+            return false;
+        }
+        VertexBuffer& linesBuffer = linesVao.getVertexBuffer();
+        if (!linesBuffer.generateAndBind()) {
+            linesVao.destroy();
+            return false;
+        }
+        if (!linesBuffer.setData(linePoints)) {
+            linesVao.destroy();
+            return false;
+        }
+        if (!linesBuffer.enableAttributeArray(0)) {
+            linesVao.destroy();
+            return false;
+        }
+        if (!linesBuffer.enableAttributePointer(0)) {
+            linesVao.destroy();
+            return false;
+        }
+
+        glEnableVertexAttribArray(0);
+                
+        Color white = whiteColor();
+        if (!sp.sendColor(white)) {
+            LIA_error("Failed to send color to shader");
+            return false;
+        }
+
+        glBindVertexArray(linesVao.getId());
+        if (catchGlError()) {
+            LIA_error("Failed to bind vao");
+            glBindVertexArray(0);
+            return false;
+        }
+
+//        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+        glDrawArrays(GL_TRIANGLES, 0, linePoints.size());
+//        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+        
+        if (catchGlError()) {
+            LIA_error("Failed to draw lines");
+            return false;
+        }
+
+        LIA_debug_f("Drawing {} lines done", (linePoints.size() * 0.5));
     }
     if (!_depthTest) {
         if (_enableLogs) {
@@ -320,6 +418,7 @@ LIA::Scene::~Scene() {
     LIA_DEBUG_DESTRUCTOR("Scene");
     LIA_trace("Scene destroyed");
     _prefabs.clear();
+    _lines.clear();
 }
 
 LIA::Scene::Scene() {
@@ -330,6 +429,7 @@ void LIA::Scene::clear() {
 //    _shaderObjectMap.clear();
     _layerMap.clear();
     _layerId = 0;
+    _lines.clear();
 //    clearText();
 }
 
@@ -502,6 +602,32 @@ bool LIA::Scene::addSquare(SceneObject& object, Position position, Rotation rota
     return true;
 }
 
+bool LIA::Scene::addCubeWire(Position position, Rotation rotation, Scale scale, Color color) {
+    Prefab& cube = _prefabs["cube"];
+    if (!cube._loaded) {
+        return false;
+    }
+    SceneObject& object = addToShaderMap(cube._shader);
+    object._identifier = "[cube]";
+    object._position = position;
+    object._rotation = rotation;
+    object._scale = scale;
+    object._color = color;
+
+    object._passColor = cube._passColor;
+    object._vao = cube._vao;
+    object._shader = cube._shader;
+    object._size = cube._size;
+    object._useIndices = cube._useIndices;
+    object._wireMode = true;
+    return true;
+}
+
+bool LIA::Scene::addCubeWire(Position position, Scale scale, Color color) {
+    Rotation rotation = emptyRotation();
+    return addCubeWire(position, rotation, scale, color);
+}
+
 bool LIA::Scene::addCube(Position position, Scale scale, Color color) {
     Prefab& cube = _prefabs["cube"];
     if (!cube._loaded) {
@@ -519,6 +645,16 @@ bool LIA::Scene::addCube(Position position, Scale scale, Color color) {
     object._shader = cube._shader;
     object._size = cube._size;
     object._useIndices = cube._useIndices;
+    return true;
+}
+
+bool LIA::Scene::addLine(LIAV3 a, LIAV3 b, LIAV3 c, LIAV3 d) {
+    Line line;
+    line.a = a;
+    line.b = b;
+    line.c = c;
+    line.d = d;
+    _lines.push_back(line);
     return true;
 }
 

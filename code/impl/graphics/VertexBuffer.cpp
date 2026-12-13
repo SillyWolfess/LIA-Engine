@@ -31,6 +31,7 @@ bool LIA::VertexBuffer::generate() {
         return false;
     }
     _ready = true;
+    LIA_trace_f("VertexBuffer {} generated", _id);
     return true;
 }
 
@@ -44,6 +45,7 @@ bool LIA::VertexBuffer::bind() {
         LIA_fatal_f("Failed to bind VertexBuffer {}", _id);
         return false;
     }
+    LIA_trace_f("VertexBuffer {} bound", _id);
     return true;
 }
 
@@ -138,4 +140,5 @@ void LIA::VertexBuffer::destroy() {
     int i = _id;
     glDeleteBuffers(1, &_id);
     LIA_trace_f("VertexBuffer {} destroyed", i);
+    _ready = false;
 }

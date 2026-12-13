@@ -34,6 +34,40 @@ void LIA::ModelManager::logModels() {
     }
 }
 
+void LIA::ModelManager::getBoundingBox(BoundingBox& box, Model* model) {
+    box.a1.x = model->data.min_x;
+    box.a1.y = model->data.min_y;
+    box.a1.z = model->data.min_z;
+
+    box.b1.x = model->data.max_x;
+    box.b1.y = model->data.min_y;
+    box.b1.z = model->data.min_z;
+
+    box.c1.x = model->data.max_x;
+    box.c1.y = model->data.min_y;
+    box.c1.z = model->data.max_z;
+
+    box.d1.x = model->data.min_x;
+    box.d1.y = model->data.min_y;
+    box.d1.z = model->data.max_z;
+
+    box.a2.x = model->data.min_x;
+    box.a2.y = model->data.max_y;
+    box.a2.z = model->data.min_z;
+
+    box.b2.x = model->data.max_x;
+    box.b2.y = model->data.max_y;
+    box.b2.z = model->data.min_z;
+
+    box.c2.x = model->data.max_x;
+    box.c2.y = model->data.max_y;
+    box.c2.z = model->data.max_z;
+
+    box.d2.x = model->data.min_x;
+    box.d2.y = model->data.max_y;
+    box.d2.z = model->data.max_z;
+}
+
 LIA::Model* LIA::ModelManager::create(std::string modelName) {
     int indx = find(modelName);
     if (indx != -1) {

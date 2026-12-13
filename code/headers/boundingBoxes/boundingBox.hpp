@@ -20,5 +20,11 @@ namespace LIA {
 		LIAV3 c2;
 		LIAV3 d2;
 	};
+
+	namespace BB {
+		void rotate(BoundingBox&, BoundingBox, LIAV3);
+		void rotate(BoundingBox&, LIAV3);
+		BoundingBox rotateNew(BoundingBox, LIAV3);
+	};
 }
 #endif

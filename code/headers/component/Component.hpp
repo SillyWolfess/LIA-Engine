@@ -9,6 +9,7 @@ namespace LIA {
     class EventManager;
     class ComponentManager;
     class TextureManager;
+    class OverlayManager;
     class KeybindingManager;
     class Gui;
     class AppWindow;
@@ -53,6 +54,7 @@ namespace LIA {
             TextureManager& getTextureManager();
             KeybindingManager& getKeybindingManager();
             AnimationManager& getAnimationManager();
+            OverlayManager& getOverlayManager();
 
             bool subscribe(std::string);
             bool subscribe(ComponentEvent);

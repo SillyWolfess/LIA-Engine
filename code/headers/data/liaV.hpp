@@ -25,6 +25,7 @@ namespace LIA {
         void copy(LIAV3& target, const LIAV3& source);
         void sum(LIAV3& target, const LIAV3& source);
         void sum(LIAV3& target, LIAV3& a, const LIAV3& b);
+        void mul(LIAV3& a, LIAV3& b);
     }
 }
 #endif

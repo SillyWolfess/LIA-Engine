@@ -259,7 +259,11 @@ bool LIA::AppWindow::init(std::string windowName) {
         LIA_fatal("Failed to init terrain scene");
         return false;
     }
-    
+    if (!_overlay.init()) {
+        LIA_fatal("Failed to init overlay scene");
+        return false;
+    }
+
     _gui.setDepthTest(_guiDepthTest);
 
     if (!_mainCamera.init()) {
@@ -319,6 +323,11 @@ bool LIA::AppWindow::initPrefab() {
         LIA_fatal("Failed to init gui prefabs");
         return false;
     }
+    if (!_overlay.initPrefab(shaderManager)) {
+        LIA_fatal("Failed to init overlay prefabs");
+        return false;
+    }
+    return true;
 }
 
 bool LIA::AppWindow::initFont() {
@@ -377,6 +386,11 @@ void LIA::AppWindow::draw() {
         }
         if (!_scene.draw(_mainCamera, shaderManager, &_font)) {
             LIA_fatal("Failed to draw scene");
+            _closeThis = true;
+            return;
+        }
+        if (!_overlay.draw(_mainCamera, shaderManager, &_font)) {
+            LIA_fatal("Failed to draw overlay");
             _closeThis = true;
             return;
         }

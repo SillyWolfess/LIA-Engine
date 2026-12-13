@@ -63,6 +63,7 @@ void LIA::VertexArrayObject::destroy() {
     int i = _id;
     glDeleteVertexArrays(1, &_id);
     LIA_trace_f("VertexArrayObject {} destroyed", i);
+    _ready = false;
 }
 
 LIA::VertexBuffer& LIA::VertexArrayObject::getVertexBuffer() {

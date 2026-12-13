@@ -12,6 +12,7 @@
 #include "manager/materialManager.hpp"
 #include "manager/textureManager.hpp"
 #include "graphics/font.hpp"
+#include "graphics/VertexArrayObject.hpp"
 
 #include <vector>
 
@@ -46,7 +47,17 @@ namespace LIA {
                 bool _loaded = false;
             };
 
+            struct Line {
+                LIAV3 a;
+                LIAV3 b;
+                LIAV3 c;
+                LIAV3 d;
+            };
+
+            VertexArrayObject linesVao;
+
             std::vector<SceneObject> _storage;
+            std::vector<Line> _lines;
             std::map<std::string, int> _storageMap;
             std::map<std::string, Prefab> _prefabs;
             std::vector<Light> _lightSources;
@@ -175,6 +186,9 @@ namespace LIA {
              */
             bool addSquare(SceneObject&, Position, Rotation, Scale, Color);
             bool addCube(Position, Scale, Color);
+            bool addCubeWire(Position, Scale, Color);
+            bool addCubeWire(Position, Rotation, Scale, Color);
+            bool addLine(LIAV3, LIAV3, LIAV3, LIAV3);
             /**
              * Build objectInfo from prefab
              * SceneObject - target
